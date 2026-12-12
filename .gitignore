@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+dist/
+.moon/cache/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env

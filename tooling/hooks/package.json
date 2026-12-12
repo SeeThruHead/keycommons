@@ -1,0 +1,26 @@
+{
+  "name": "@keycommons/hooks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs -p tsconfig.json",
+    "lint": "effect-tsgo --tsrs-lint oxlint --type-aware --deny-warnings -c ../lint/oxlintrc.json src tools",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun --bun vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.1",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.77.1",
+    "@effect/vitest": "4.2.1",
+    "@types/bun": "1.4.5",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

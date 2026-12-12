@@ -1,0 +1,24 @@
+{
+  "name": "keycommons",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tests/*",
+    "tooling/*"
+  ],
+  "scripts": {
+    "prepare": "lefthook install && effect-tsgo patch",
+    "check": "moon run :check",
+    "check:affected": "moon run :check --affected"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.77.1",
+    "@moonrepo/cli": "2.6.9",
+    "lefthook": "2.3.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2"
+  }
+}
