@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: sthdev
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: https://github.com/oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Chromium for the extension's browser tests and the end-to-end suite
+        run: bun run --filter @keycommons/extension browsers && bun run --filter @keycommons/e2e browsers
+      - name: Typecheck, lint, format, unit, browser and end-to-end tests
+        run: heavy bun run moon run :check
+      - name: Keep the Playwright traces and report of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: e2e-evidence-${{ github.run_number }}-${{ github.run_attempt || 1 }}
+          path: |
+            tests/e2e/test-results
+            tests/e2e/playwright-report
+          retention-days: 14
