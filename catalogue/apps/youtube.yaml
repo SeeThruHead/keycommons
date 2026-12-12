@@ -1,0 +1,22 @@
+id: youtube
+name: YouTube
+match:
+  - https://www.youtube.com/*
+revision: 1
+login: required
+actions:
+  settings:
+    do: navigate
+    to: /account
+  search:
+    do: native
+tests:
+  settings:
+    from: https://www.youtube.com/
+    expect:
+      see: navigation
+      url: https://www.youtube.com/account
+  search:
+    from: https://www.youtube.com/
+    expect:
+      see: passthrough

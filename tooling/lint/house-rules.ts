@@ -17,13 +17,6 @@ type Visitor = Readonly<Record<string, (node: Node) => void>>
 
 type Rule = { readonly meta: { readonly type: "problem" }; readonly create: (context: Context) => Visitor }
 
-type Member = {
-  readonly root: string
-  readonly kind: "apps" | "packages" | "suite"
-  readonly name: string
-  readonly dir: string
-}
-
 const isNode = (value: unknown): value is Node => Predicate.hasProperty(value, "type") && Predicate.isString(value.type)
 
 const field = (node: unknown, key: string): unknown => (Predicate.hasProperty(node, key) ? node[key] : undefined)
@@ -53,58 +46,7 @@ const reportAll =
 
 const posix = (file: string): string => file.split(Path.sep).join("/")
 
-const workspaceMember = /^(.*)\/(apps|packages)\/([^/]+)\//
-
-const suiteMember = /^(.*)\/suite\//
-
-const kindOf = (kind: string | undefined): "apps" | "packages" => (kind === "apps" ? "apps" : "packages")
-
-const workspaceOf = (path: string): Member | undefined => {
-  const found = workspaceMember.exec(path)
-  if (found === null) return undefined
-  const root = found[1] ?? ""
-  const kind = kindOf(found[2])
-  const name = found[3] ?? ""
-
-  return { root, kind, name, dir: `${root}/${kind}/${name}/` }
-}
-
-const suiteOf = (path: string): Member | undefined => {
-  const found = suiteMember.exec(path)
-  if (found === null) return undefined
-  const root = found[1] ?? ""
-
-  return { root, kind: "suite", name: "suite", dir: `${root}/suite/` }
-}
-
-const deeper = (a: Member | undefined, b: Member | undefined): Member | undefined => {
-  if (a === undefined) return b
-  if (b === undefined) return a
-
-  return b.root.length > a.root.length ? b : a
-}
-
-const memberOf = (file: string): Member | undefined => {
-  const path = posix(Path.resolve(file))
-
-  return deeper(workspaceOf(path), suiteOf(path))
-}
-
-const srcPath = (file: string): string | undefined => {
-  const normalized = posix(Path.resolve(file))
-  const member = memberOf(file)
-  const inPackageSource = member?.kind === "packages" && normalized.startsWith(`${member.dir}src/`)
-  if (inPackageSource) return `${member.name}/${normalized.slice(`${member.dir}src/`.length)}`
-  const index = normalized.lastIndexOf("/src/")
-
-  return index === -1 ? undefined : normalized.slice(index + "/src/".length)
-}
-
-const isEntryPoint = (file: string): boolean => {
-  if (srcPath(file) === "app/server.ts") return true
-
-  return /\/tools\/[^/]+\.ts$/.test(posix(file))
-}
+const isEntryPoint = (file: string): boolean => /\/(entry|tools)\/[^/]+\.ts$/.test(posix(file))
 
 const mutatingMethods = new Set(["push", "pop", "shift", "unshift", "splice", "sort", "reverse", "fill", "copyWithin"])
 
@@ -258,7 +200,7 @@ const rules: Readonly<Record<string, Rule>> = {
       if (parts.property === undefined || !parts.property.startsWith("run")) return
       if (isEntryPoint(context.filename)) return
 
-      context.report({ node, message: "Effect.run* and runMain belong only in src/app/server.ts and tools/ scripts" })
+      context.report({ node, message: "Effect.run* and runMain belong only in entry/ and tools/ files" })
     }
   })),
 

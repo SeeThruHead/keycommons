@@ -1,0 +1,30 @@
+id: github
+name: GitHub
+match:
+  - https://github.com/*
+revision: 1
+login: required
+actions:
+  settings:
+    do: navigate
+    to: /settings/profile
+  help:
+    do: keys
+    keys: "?"
+  search:
+    do: native
+tests:
+  settings:
+    from: https://github.com/
+    expect:
+      see: navigation
+      url: https://github.com/settings/profile
+  help:
+    from: https://github.com/
+    expect:
+      see: typed
+      keys: "?"
+  search:
+    from: https://github.com/
+    expect:
+      see: passthrough

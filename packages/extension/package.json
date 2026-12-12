@@ -1,0 +1,36 @@
+{
+  "name": "@keycommons/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs -p tsconfig.json",
+    "lint": "effect-tsgo --tsrs-lint oxlint --type-aware --deny-warnings -c ../../tooling/lint/oxlintrc.json src",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun --bun vitest run",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@keycommons/catalogue": "workspace:*",
+    "dom-accessibility-api": "0.7.1",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/platform-bun": "4.2.1",
+    "@effect/tsgo": "0.77.1",
+    "@effect/vitest": "4.2.1",
+    "@types/bun": "1.4.5",
+    "@types/chrome": "0.3.10",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

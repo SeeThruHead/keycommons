@@ -26,10 +26,19 @@ describe("Chord.KeySequence", () => {
 describe("Chord.typed", () => {
   it("turns Mod into ⌘ on a Mac and Ctrl elsewhere", () => {
     assert.deepStrictEqual(Chord.typed("mac")(sequence("Mod+K")), [
-      { key: "K", ctrl: false, meta: true, alt: false, shift: false }
+      { key: "k", ctrl: false, meta: true, alt: false, shift: false }
     ])
     assert.deepStrictEqual(Chord.typed("other")(sequence("Mod+K")), [
-      { key: "K", ctrl: true, meta: false, alt: false, shift: false }
+      { key: "k", ctrl: true, meta: false, alt: false, shift: false }
+    ])
+  })
+
+  it("types a letter in the case the browser reports for it", () => {
+    assert.deepStrictEqual(Chord.typed("mac")(sequence("Mod+Shift+h")), [
+      { key: "H", ctrl: false, meta: true, alt: false, shift: true }
+    ])
+    assert.deepStrictEqual(Chord.typed("mac")(sequence("Escape")), [
+      { key: "Escape", ctrl: false, meta: false, alt: false, shift: false }
     ])
   })
 

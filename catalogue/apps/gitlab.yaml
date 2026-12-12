@@ -1,0 +1,30 @@
+id: gitlab
+name: GitLab
+match:
+  - https://gitlab.com/*
+revision: 1
+login: required
+actions:
+  settings:
+    do: navigate
+    to: /-/user_settings/profile
+  help:
+    do: keys
+    keys: "?"
+  search:
+    do: native
+tests:
+  settings:
+    from: https://gitlab.com/explore
+    expect:
+      see: navigation
+      url: https://gitlab.com/-/user_settings/profile
+  help:
+    from: https://gitlab.com/explore
+    expect:
+      see: typed
+      keys: "?"
+  search:
+    from: https://gitlab.com/explore
+    expect:
+      see: passthrough

@@ -2,6 +2,8 @@ node_modules/
 coverage/
 dist/
 .moon/cache/
+.vitest/
+__screenshots__/
 test-results/
 playwright-report/
 *.tsbuildinfo

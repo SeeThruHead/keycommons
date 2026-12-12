@@ -1,0 +1,22 @@
+id: linear
+name: Linear
+match:
+  - https://linear.app/:workspace/*
+revision: 1
+login: required
+actions:
+  settings:
+    do: navigate
+    to: /:workspace/settings
+  palette:
+    do: native
+tests:
+  settings:
+    from: https://linear.app/acme/inbox
+    expect:
+      see: navigation
+      url: https://linear.app/acme/settings
+  palette:
+    from: https://linear.app/acme/inbox
+    expect:
+      see: passthrough

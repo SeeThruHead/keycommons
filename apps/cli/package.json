@@ -1,0 +1,31 @@
+{
+  "name": "@keycommons/cli",
+  "private": true,
+  "bin": {
+    "keycommons": "./src/entry/cli.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs -p tsconfig.json",
+    "lint": "effect-tsgo --tsrs-lint oxlint --type-aware --deny-warnings -c ../../tooling/lint/oxlintrc.json src",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun --bun vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.1",
+    "@keycommons/catalogue": "workspace:*",
+    "@keycommons/extension": "workspace:*",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.77.1",
+    "@effect/vitest": "4.2.1",
+    "@types/bun": "1.4.5",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

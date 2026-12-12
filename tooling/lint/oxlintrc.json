@@ -69,15 +69,9 @@
       }
     },
     {
-      "files": ["**/tools/*.ts", "**/src/app/server.ts", "**/*.test.ts"],
+      "files": ["**/tools/*.ts", "**/entry/*.ts", "**/*.test.ts"],
       "rules": {
         "effecttsgo/strict-effect-provide": "off"
-      }
-    },
-    {
-      "files": ["**/*.stories.ts"],
-      "rules": {
-        "effecttsgo/async-function": "off"
       }
     },
     {

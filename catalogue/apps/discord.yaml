@@ -1,0 +1,27 @@
+id: discord
+name: Discord
+match:
+  - https://discord.com/channels/*
+  - https://discord.com/app
+revision: 1
+login: required
+actions:
+  settings:
+    do: native
+  palette:
+    do: native
+  help:
+    do: native
+tests:
+  settings:
+    from: https://discord.com/app
+    expect:
+      see: passthrough
+  palette:
+    from: https://discord.com/app
+    expect:
+      see: passthrough
+  help:
+    from: https://discord.com/app
+    expect:
+      see: passthrough

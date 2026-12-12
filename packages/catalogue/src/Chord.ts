@@ -56,6 +56,11 @@ export type Typed = {
 const keyOf = (token: string): string =>
   Str.endsWith("++")(token) ? "+" : Option.getOrElse(Array.last(Str.split(token, "+")), () => token)
 
+const asTyped = (key: string, shift: boolean): string => {
+  if (!/^[a-z]$/i.test(key)) return key
+  return shift ? Str.toUpperCase(key) : Str.toLowerCase(key)
+}
+
 const wordsOf = (token: string): ReadonlyArray<ModifierWord> =>
   Array.filter(Array.dropRight(Str.split(token, "+"), 1), Schema.is(modifierWord))
 
@@ -66,13 +71,14 @@ const typedOf =
   (token: string): Typed => {
     const words = wordsOf(token)
     const mod = holds(words, "Mod")
+    const shift = holds(words, "Shift")
 
     return {
-      key: keyOf(token),
+      key: asTyped(keyOf(token), shift),
       ctrl: holds(words, "Ctrl") || (mod && platform === "other"),
       meta: holds(words, "Meta") || (mod && platform === "mac"),
       alt: holds(words, "Alt"),
-      shift: holds(words, "Shift")
+      shift
     }
   }
 
