@@ -1,5 +1,5 @@
 import { Catalogue } from "@keycommons/catalogue"
-import { Effect, Layer, Option, Schema } from "effect"
+import { Effect, Layer, Option, Ref, Schema } from "effect"
 import * as Decide from "../page/Decide.ts"
 import * as Keyboard from "../page/Keyboard.ts"
 import { Page } from "../page/Page.ts"
@@ -12,7 +12,11 @@ declare const KEYCOMMONS_CATALOGUE: string
 
 const main = Effect.gen(function* () {
   const catalogue = yield* Schema.decodeEffect(Catalogue.CatalogueJson)(KEYCOMMONS_CATALOGUE).pipe(Effect.orDie)
-  const settings = yield* Settings.load
+  const settings = yield* Ref.make(Settings.defaults)
+  yield* Settings.load.pipe(
+    Effect.flatMap((loaded) => Ref.set(settings, loaded)),
+    Effect.forkScoped
+  )
   const platform = Platform.of(window.navigator)
   const context = yield* Effect.context<Page>()
   const runInBackground = Effect.runForkWith(context)
@@ -23,7 +27,7 @@ const main = Effect.gen(function* () {
     url: window.location.href,
     pressed: Keyboard.pressedOf(event),
     typing: Typing.isTyping(event),
-    characterKeys: settings.characterKeys
+    characterKeys: Ref.getUnsafe(settings).characterKeys
   })
 
   const onKeyDown = (event: KeyboardEvent) =>

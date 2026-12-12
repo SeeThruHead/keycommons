@@ -1,0 +1,27 @@
+{
+  "name": "@keycommons/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs -p tsconfig.json",
+    "lint": "effect-tsgo --tsrs-lint oxlint --type-aware --deny-warnings -c ../../tooling/lint/oxlintrc.json *.ts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "build-extension": "bun ../../apps/cli/src/entry/cli.ts build --out .extension",
+    "browsers": "playwright install chromium",
+    "test": "bun run build-extension && playwright test"
+  },
+  "dependencies": {
+    "@keycommons/catalogue": "workspace:*",
+    "@keycommons/cli": "workspace:*",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.77.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.10.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2"
+  }
+}

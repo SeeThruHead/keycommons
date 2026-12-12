@@ -1,0 +1,4 @@
+$schema: https://moonrepo.dev/schemas/project.json
+tasks:
+  test:
+    inputs: ["/catalogue/**/*", "/packages/extension/src/**/*", "/packages/catalogue/src/**/*"]
